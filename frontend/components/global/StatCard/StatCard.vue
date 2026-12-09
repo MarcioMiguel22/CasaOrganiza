@@ -1,6 +1,9 @@
 <template>
   <Card class="casa-surface flex min-w-0 flex-col items-start gap-3 bg-card p-4 text-card-foreground sm:p-5">
-    <div v-if="$slots.icon" class="flex size-10 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+    <div
+      v-if="$slots.icon"
+      class="flex size-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"
+    >
       <slot name="icon" />
     </div>
     <CardHeader class="p-0">
