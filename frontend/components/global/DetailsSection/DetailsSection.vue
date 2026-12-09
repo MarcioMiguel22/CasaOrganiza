@@ -1,7 +1,11 @@
 <template>
   <div class="border-t px-4 sm:p-0">
     <dl class="divide-y">
-      <div v-for="detail in details" :key="detail.name" class="group space-y-1 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 sm:px-6 sm:py-4">
+      <div
+        v-for="detail in details"
+        :key="detail.name"
+        class="group space-y-1 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 sm:px-6 sm:py-4"
+      >
         <dt class="text-sm font-medium text-muted-foreground">
           {{ $t(detail.name) }}
         </dt>
@@ -54,10 +58,7 @@
                   >{{ detail.text }}</a
                 >
                 <span v-else class="overflow-hidden break-all">{{ detail.text }}</span>
-                <span
-                  v-if="detail.copyable"
-                  class="my-0 ml-4 shrink-0"
-                >
+                <span v-if="detail.copyable" class="my-0 ml-4 shrink-0">
                   <CopyText v-if="detail.text.toString()" :text="detail.text.toString()" :icon-size="16" />
                 </span>
               </span>
