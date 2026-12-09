@@ -664,9 +664,7 @@
       <Card class="p-4 sm:p-6">
         <header :class="{ 'mb-2': item.description }">
           <div class="flex flex-wrap items-end gap-2">
-            <div
-              class="mb-auto flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground"
-            >
+            <div class="mb-auto flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
               <MdiPackageVariant class="size-7" />
             </div>
             <div>
@@ -787,9 +785,7 @@
             <template #quantity="{ detail }">
               <div class="flex items-center">
                 {{ detail.text }}
-                <span
-                  class="my-0 ml-4 inline-flex gap-2"
-                >
+                <span class="my-0 ml-4 inline-flex gap-2">
                   <Button size="icon" variant="outline" class="size-8 rounded-full" @click="adjustQuantity(-1)">
                     <MdiMinus class="size-3" />
                   </Button>
