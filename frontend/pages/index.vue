@@ -208,19 +208,18 @@
 
 <template>
   <div class="relative flex min-h-dvh flex-col bg-background-accent">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent to-transparent" aria-hidden="true" />
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent to-transparent"
+      aria-hidden="true"
+    />
     <div class="relative z-10">
-      <header
-        class="mx-auto flex max-w-7xl flex-wrap items-center gap-4 p-5 text-foreground sm:p-8"
-      >
+      <header class="mx-auto flex max-w-7xl flex-wrap items-center gap-4 p-5 text-foreground sm:p-8">
         <div class="z-10">
           <h2 class="mt-1 flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl">
             CasaOrganiza
             <AppLogo class="w-12" />
           </h2>
-          <p
-            class="ml-1 mt-2 text-sm text-muted-foreground sm:text-base"
-          >
+          <p class="ml-1 mt-2 text-sm text-muted-foreground sm:text-base">
             {{ $t("index.tagline") }}
           </p>
         </div>
