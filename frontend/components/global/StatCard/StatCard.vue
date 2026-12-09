@@ -1,9 +1,12 @@
 <template>
-  <Card class="flex flex-col items-center bg-secondary p-3 text-secondary-foreground shadow">
+  <Card class="casa-surface flex min-w-0 flex-col items-start gap-3 bg-card p-4 text-card-foreground sm:p-5">
+    <div v-if="$slots.icon" class="flex size-10 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+      <slot name="icon" />
+    </div>
     <CardHeader class="p-0">
-      <CardTitle class="text-sm font-medium">{{ title }}</CardTitle>
+      <CardTitle class="text-sm font-medium text-muted-foreground">{{ title }}</CardTitle>
     </CardHeader>
-    <CardContent class="p-0 text-2xl font-bold">
+    <CardContent class="max-w-full break-words p-0 text-xl font-bold tracking-tight sm:text-2xl">
       <Currency v-if="type === 'currency'" :amount="value" />
       <template v-if="type === 'number'">{{ value }}</template>
     </CardContent>
