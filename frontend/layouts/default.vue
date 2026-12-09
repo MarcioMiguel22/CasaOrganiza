@@ -170,7 +170,9 @@
 
         <SidebarRail />
       </Sidebar>
-      <SidebarInset class="min-h-dvh max-w-full overflow-hidden bg-background-accent pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <SidebarInset
+        class="min-h-dvh max-w-full overflow-hidden bg-background-accent pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0"
+      >
         <div class="relative flex h-full flex-col justify-center">
           <div v-if="preferences.displayLegacyHeader">
             <AppHeaderDecor class="-mt-10 hidden lg:block" />
@@ -215,7 +217,10 @@
           <slot />
           <div class="grow" />
 
-          <nav class="casa-mobile-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card px-2 pt-2 text-card-foreground md:hidden" :aria-label="$t('menu.home')">
+          <nav
+            class="casa-mobile-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card px-2 pt-2 text-card-foreground md:hidden"
+            :aria-label="$t('menu.home')"
+          >
             <template v-for="entry in mobileNav" :key="entry.id">
               <button
                 v-if="entry.id === 1"
@@ -223,7 +228,9 @@
                 class="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium"
                 @click="openScanner"
               >
-                <span class="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground"><MdiQrcodeScan class="size-5" /></span>
+                <span class="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+                  ><MdiQrcodeScan class="size-5"
+                /></span>
                 <span>{{ $t("menu.scanner") }}</span>
               </button>
               <NuxtLink
@@ -550,7 +557,9 @@
   ];
 
   const mobileNavOrder = [0, 3, 1, 6];
-  const mobileNav = nav.filter(entry => mobileNavOrder.includes(entry.id)).sort((a, b) => mobileNavOrder.indexOf(a.id) - mobileNavOrder.indexOf(b.id));
+  const mobileNav = nav
+    .filter(entry => mobileNavOrder.includes(entry.id))
+    .sort((a, b) => mobileNavOrder.indexOf(a.id) - mobileNavOrder.indexOf(b.id));
 
   const quickMenuActions = reactive([
     ...dropdown.map(v => ({
