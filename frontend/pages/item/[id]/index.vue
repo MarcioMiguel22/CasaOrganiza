@@ -661,12 +661,10 @@
     </Dialog>
 
     <section>
-      <Card class="p-3">
+      <Card class="p-4 sm:p-6">
         <header :class="{ 'mb-2': item.description }">
           <div class="flex flex-wrap items-end gap-2">
-            <div
-              class="mb-auto flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
-            >
+            <div class="mb-auto flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
               <MdiPackageVariant class="size-7" />
             </div>
             <div>
@@ -689,7 +687,7 @@
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <h1 class="text-wrap pb-1 text-2xl">
+              <h1 class="text-wrap pb-1 text-2xl font-bold tracking-tight sm:text-3xl">
                 {{ item ? item.name : "" }}
               </h1>
               <div class="flex flex-wrap gap-2 pb-1">
@@ -747,8 +745,8 @@
         </div>
       </Card>
 
-      <div class="mb-6 mt-3 flex flex-wrap items-center justify-between">
-        <ButtonGroup>
+      <div class="mb-6 mt-4 flex max-w-full items-center overflow-x-auto rounded-xl border bg-card p-2">
+        <ButtonGroup class="shrink-0">
           <Button
             v-for="tab in tabs"
             :key="tab.id"
@@ -787,9 +785,7 @@
             <template #quantity="{ detail }">
               <div class="flex items-center">
                 {{ detail.text }}
-                <span
-                  class="my-0 ml-4 inline-flex gap-2 opacity-10 transition-opacity duration-75 group-hover:opacity-100"
-                >
+                <span class="my-0 ml-4 inline-flex gap-2">
                   <Button size="icon" variant="outline" class="size-8 rounded-full" @click="adjustQuantity(-1)">
                     <MdiMinus class="size-3" />
                   </Button>

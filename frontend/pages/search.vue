@@ -469,11 +469,20 @@
 </script>
 
 <template>
-  <BaseContainer>
-    <div v-if="locations && tags">
+  <BaseContainer class="space-y-4">
+    <header class="rounded-xl border bg-card p-4 sm:p-6">
+      <h1 class="text-2xl font-bold tracking-tight">{{ $t("menu.search") }}</h1>
+    </header>
+    <div v-if="locations && tags" class="rounded-xl border bg-card p-3 sm:p-4">
       <div class="flex flex-wrap items-end gap-4 md:flex-nowrap">
         <div class="w-full">
-          <Input v-model:model-value="query" :placeholder="$t('global.search')" class="h-12" />
+          <Input
+            v-model:model-value="query"
+            :aria-label="$t('global.search')"
+            :placeholder="$t('global.search')"
+            class="h-12"
+            @keyup.enter="submit"
+          />
           <div v-if="byAssetId" class="pl-2 pt-2 text-sm">
             <p>{{ $t("items.query_id", { id: parsedAssetId }) }}</p>
           </div>
@@ -565,7 +574,7 @@
           <PopoverTrigger as-child>
             <Button size="sm" variant="outline"> {{ $t("items.saved_searches") }}</Button>
           </PopoverTrigger>
-          <PopoverContent class="z-40 w-[325px]" align="end">
+          <PopoverContent class="z-40 w-[325px] max-w-[calc(100vw-2rem)]" align="end">
             <p class="text-base">{{ $t("items.saved_searches") }}</p>
             <div class="mt-2 flex flex-col gap-1">
               <div v-for="saved in preferences.savedSearches" :key="saved.id" class="flex items-center gap-1">
@@ -600,7 +609,7 @@
           <PopoverTrigger as-child>
             <Button size="sm" variant="outline"> {{ $t("items.tips") }}</Button>
           </PopoverTrigger>
-          <PopoverContent class="z-40 w-[325px]" align="end">
+          <PopoverContent class="z-40 w-[325px] max-w-[calc(100vw-2rem)]" align="end">
             <p class="text-base">{{ $t("items.tips_sub") }}</p>
             <ul class="mt-1 list-disc pl-6 text-sm">
               <li>

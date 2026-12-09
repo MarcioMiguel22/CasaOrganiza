@@ -19,14 +19,15 @@
     <CollectionInviteCreateModal />
     <SidebarProvider :default-open="sidebarState">
       <Sidebar collapsible="icon">
-        <SidebarHeader class="items-center">
+        <SidebarHeader class="items-center gap-3 p-4">
           <SidebarGroupLabel class="text-base group-data-[collapsible=icon]:hidden">{{
             $t("global.welcome", { username: username })
           }}</SidebarGroupLabel>
-          <NuxtLink class="group-data-[collapsible=icon]:hidden" to="/home">
-            <div class="flex size-24 items-center justify-center rounded-full bg-background-accent p-4">
+          <NuxtLink class="flex items-center gap-3 self-start group-data-[collapsible=icon]:hidden" to="/home">
+            <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent p-2">
               <AppLogo />
             </div>
+            <span class="text-lg font-bold tracking-tight">CasaOrganiza</span>
           </NuxtLink>
 
           <CollectionSelector />
@@ -34,7 +35,7 @@
           <DropdownMenu>
             <DropdownMenuTrigger as-child>
               <SidebarMenuButton
-                class="flex justify-center bg-primary text-primary-foreground drop-shadow-md hover:bg-primary/90 active:bg-primary/90 active:text-primary-foreground group-data-[collapsible=icon]:justify-start"
+                class="flex justify-center rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/90 active:text-primary-foreground group-data-[collapsible=icon]:justify-start"
                 :tooltip="$t('global.create')"
                 hotkey="Shortcut: Ctrl+`"
               >
@@ -169,7 +170,9 @@
 
         <SidebarRail />
       </Sidebar>
-      <SidebarInset class="min-h-dvh max-w-full overflow-hidden bg-background-accent">
+      <SidebarInset
+        class="min-h-dvh max-w-full overflow-hidden bg-background-accent pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0"
+      >
         <div class="relative flex h-full flex-col justify-center">
           <div v-if="preferences.displayLegacyHeader">
             <AppHeaderDecor class="-mt-10 hidden lg:block" />
@@ -177,7 +180,7 @@
           </div>
           <!-- IMPORTANT: if you change the height of this div, alter the top value in the item edit page-->
           <div
-            class="sticky top-0 z-20 flex h-[var(--header-height-mobile)] translate-y-[-0.5px] flex-col bg-secondary p-2 shadow-md sm:h-[var(--header-height)] sm:flex-row"
+            class="sticky top-0 z-20 flex h-[var(--header-height-mobile)] translate-y-[-0.5px] flex-col border-b bg-card p-2 text-card-foreground sm:h-[var(--header-height)] sm:flex-row"
             :class="{
               'lg:hidden': preferences.displayLegacyHeader,
             }"
@@ -192,18 +195,19 @@
             <div class="flex h-1/2 grow items-center justify-end gap-2 sm:h-auto">
               <Input
                 v-model:model-value="search"
+                :aria-label="$t('global.search')"
                 class="h-9 grow sm:max-w-sm"
                 :placeholder="$t('global.search')"
                 type="search"
                 @keyup.enter="triggerSearch"
               />
               <div>
-                <Button size="icon" @click="triggerSearch">
+                <Button size="icon" :aria-label="$t('global.search')" @click="triggerSearch">
                   <MdiMagnify />
                 </Button>
               </div>
               <div>
-                <Button size="icon" @click="openScanner">
+                <Button size="icon" :aria-label="$t('menu.scanner')" @click="openScanner">
                   <MdiQrcodeScan />
                 </Button>
               </div>
@@ -212,6 +216,34 @@
 
           <slot />
           <div class="grow" />
+
+          <nav
+            class="casa-mobile-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card px-2 pt-2 text-card-foreground md:hidden"
+            :aria-label="$t('menu.home')"
+          >
+            <template v-for="entry in mobileNav" :key="entry.id">
+              <button
+                v-if="entry.id === 1"
+                type="button"
+                class="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium"
+                @click="openScanner"
+              >
+                <span class="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+                  ><MdiQrcodeScan class="size-5"
+                /></span>
+                <span>{{ $t("menu.scanner") }}</span>
+              </button>
+              <NuxtLink
+                :to="entry.to"
+                :aria-current="entry.active.value ? 'page' : undefined"
+                class="flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-center text-[10px] font-medium"
+                :class="entry.active.value ? 'bg-accent text-accent-foreground' : 'text-muted-foreground'"
+              >
+                <component :is="entry.icon" class="size-5" />
+                <span class="max-w-full truncate">{{ entry.name.value }}</span>
+              </NuxtLink>
+            </template>
+          </nav>
 
           <footer v-if="status" class="bottom-0 w-full pb-4 text-center">
             <p class="text-center text-sm">
@@ -523,6 +555,11 @@
       ],
     },
   ];
+
+  const mobileNavOrder = [0, 3, 1, 6];
+  const mobileNav = nav
+    .filter(entry => mobileNavOrder.includes(entry.id))
+    .sort((a, b) => mobileNavOrder.indexOf(a.id) - mobileNavOrder.indexOf(b.id));
 
   const quickMenuActions = reactive([
     ...dropdown.map(v => ({

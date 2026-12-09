@@ -120,12 +120,12 @@
 
 <template>
   <BaseContainer class="flex flex-col gap-4">
-    <header class="flex flex-wrap items-center justify-between gap-3">
+    <header class="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4 sm:p-6">
       <div>
-        <h1 class="text-2xl font-semibold">{{ t("pantry.title") }}</h1>
+        <h1 class="text-2xl font-bold tracking-tight">{{ t("pantry.title") }}</h1>
         <p class="text-sm text-foreground/70">{{ t("pantry.subtitle") }}</p>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <Button variant="outline" :disabled="loading" @click="loadOverview">
           <MdiRefresh :class="{ 'animate-spin': loading }" />
           {{ t("pantry.refresh") }}

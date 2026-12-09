@@ -348,7 +348,16 @@
       </DialogContent>
     </Dialog>
 
-    <BaseContainer class="flex flex-col gap-4">
+    <BaseContainer class="flex max-w-5xl flex-col gap-5">
+      <header class="flex items-center gap-4 rounded-xl border bg-card p-5 sm:p-6">
+        <div class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+          <MdiAccount class="size-8" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{{ auth.user?.name || $t("menu.profile") }}</h1>
+          <p class="break-all text-sm text-muted-foreground">{{ auth.user?.email }}</p>
+        </div>
+      </header>
       <BaseCard>
         <template #title>
           <BaseSectionHeader>
@@ -361,7 +370,7 @@
         <DetailsSection :details="details" />
 
         <div class="p-4">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" @click="openDialog(DialogID.ChangePassword)">
               {{ $t("profile.change_password") }}
             </Button>
