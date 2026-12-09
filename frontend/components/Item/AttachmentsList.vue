@@ -1,13 +1,13 @@
 <template>
-  <ul role="list" class="divide-y rounded-md border">
+  <ul role="list" class="divide-y overflow-hidden rounded-xl border bg-card">
     <li
       v-for="attachment in attachments"
       :key="attachment.id"
-      class="flex items-center justify-between py-3 pl-3 pr-4 text-sm"
+      class="flex items-center justify-between gap-2 px-3 py-3 text-sm transition-colors hover:bg-muted/40"
     >
       <template v-if="isExternalURLAttachment(attachment)">
         <div class="flex w-0 flex-1 items-center">
-          <MdiLinkVariant class="size-5 shrink-0 text-foreground/50" aria-hidden="true" />
+          <MdiLinkVariant class="size-5 shrink-0 text-primary" aria-hidden="true" />
           <a
             class="ml-2 w-0 flex-1 truncate text-primary underline"
             :href="attachment.path"
@@ -17,7 +17,7 @@
             {{ attachment.title }}
           </a>
         </div>
-        <div class="ml-4 flex shrink-0 gap-2">
+        <div class="flex shrink-0 gap-2">
           <TooltipProvider :delay-duration="0">
             <Tooltip>
               <TooltipTrigger as-child>
@@ -37,10 +37,10 @@
       </template>
       <template v-else>
         <div class="flex w-0 flex-1 items-center">
-          <MdiPaperclip class="size-5 shrink-0 text-foreground/50" aria-hidden="true" />
+          <MdiPaperclip class="size-5 shrink-0 text-primary" aria-hidden="true" />
           <span class="ml-2 w-0 flex-1 truncate"> {{ attachment.title }}</span>
         </div>
-        <div class="ml-4 flex shrink-0 gap-2">
+        <div class="flex shrink-0 gap-2">
           <TooltipProvider :delay-duration="0">
             <Tooltip>
               <TooltipTrigger as-child>
@@ -48,6 +48,7 @@
                   :class="buttonVariants({ size: 'icon' })"
                   :href="attachmentURL(attachment.id)"
                   :download="attachment.title"
+                  :aria-label="$t('components.item.attachments_list.download')"
                 >
                   <MdiDownload />
                 </a>
@@ -56,7 +57,7 @@
             </Tooltip>
             <Tooltip>
               <TooltipTrigger as-child>
-                <a :class="buttonVariants({ size: 'icon' })" :href="attachmentURL(attachment.id)" target="_blank">
+                <a :class="buttonVariants({ size: 'icon' })" :href="attachmentURL(attachment.id)" target="_blank" rel="noopener noreferrer" :aria-label="$t('components.item.attachments_list.open_new_tab')">
                   <MdiOpenInNew />
                 </a>
               </TooltipTrigger>
