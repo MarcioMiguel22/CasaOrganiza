@@ -57,7 +57,13 @@
             </Tooltip>
             <Tooltip>
               <TooltipTrigger as-child>
-                <a :class="buttonVariants({ size: 'icon' })" :href="attachmentURL(attachment.id)" target="_blank" rel="noopener noreferrer" :aria-label="$t('components.item.attachments_list.open_new_tab')">
+                <a
+                  :class="buttonVariants({ size: 'icon' })"
+                  :href="attachmentURL(attachment.id)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :aria-label="$t('components.item.attachments_list.open_new_tab')"
+                >
                   <MdiOpenInNew />
                 </a>
               </TooltipTrigger>
