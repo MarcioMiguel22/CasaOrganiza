@@ -86,11 +86,19 @@
       <section>
         <div class="mb-2 flex items-center justify-between gap-2">
           <Subtitle>{{ $t("home.storage_locations") }}</Subtitle>
-          <NuxtLink to="/locations" class="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">
+          <NuxtLink
+            to="/locations"
+            class="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
             {{ $t("menu.locations") }} <ChevronRight class="size-4" />
           </NuxtLink>
         </div>
-        <p v-if="locations.length === 0" class="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">{{ $t("locations.no_results") }}</p>
+        <p
+          v-if="locations.length === 0"
+          class="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground"
+        >
+          {{ $t("locations.no_results") }}
+        </p>
         <div v-else class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
           <LocationCard v-for="location in locations" :key="location.id" :location="location" />
         </div>
@@ -99,11 +107,19 @@
       <section>
         <div class="mb-2 flex items-center justify-between gap-2">
           <Subtitle>{{ $t("home.recently_added") }}</Subtitle>
-          <NuxtLink to="/search" class="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">
+          <NuxtLink
+            to="/search"
+            class="flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
             {{ $t("menu.search") }} <ChevronRight class="size-4" />
           </NuxtLink>
         </div>
-        <p v-if="itemTable.items.length === 0" class="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">{{ $t("items.no_results") }}</p>
+        <p
+          v-if="itemTable.items.length === 0"
+          class="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground"
+        >
+          {{ $t("items.no_results") }}
+        </p>
         <BaseCard v-else-if="breakpoints.lg">
           <Table :items="itemTable.items" />
         </BaseCard>
@@ -114,7 +130,9 @@
 
       <section>
         <Subtitle>{{ $t("home.tags") }}</Subtitle>
-        <p v-if="tags.length === 0" class="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">{{ $t("tags.no_results") }}</p>
+        <p v-if="tags.length === 0" class="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">
+          {{ $t("tags.no_results") }}
+        </p>
         <div v-else class="flex flex-wrap gap-2">
           <TagChip v-for="tag in tags" :key="tag.id" size="lg" :tag="tag" />
         </div>
