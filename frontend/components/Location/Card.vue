@@ -1,39 +1,22 @@
 <template>
-  <Card>
-    <NuxtLink :to="`/location/${location.id}`" class="group/location-card transition duration-300">
-      <div
-        :class="{
-          'p-4': !dense,
-          'px-3 py-2': dense,
-        }"
-      >
-        <h2 class="flex items-center justify-between gap-2">
-          <div class="relative size-6">
-            <div
-              class="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover/location-card:-rotate-90"
-            >
-              <MdiMapMarkerOutline class="size-6 group-hover/location-card:hidden" />
-              <MdiArrowUp class="hidden size-6 group-hover/location-card:block" />
-            </div>
-          </div>
-          <span class="mx-auto">
-            {{ location.name }}
-          </span>
-          <Badge :class="{ 'opacity-0': !hasCount }">
-            {{ count }}
-          </Badge>
-        </h2>
+  <Card class="overflow-hidden transition-shadow hover:shadow-md">
+    <NuxtLink :to="`/location/${location.id}`" class="group/location-card flex min-w-0 items-center gap-3" :class="dense ? 'px-3 py-2' : 'p-4'">
+      <div class="flex shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground" :class="dense ? 'size-9' : 'size-12'">
+        <MapPin class="size-5" />
       </div>
+      <div class="min-w-0 flex-1">
+        <h2 class="break-words font-semibold">{{ location.name }}</h2>
+        <p v-if="hasCount" class="mt-1 text-xs text-muted-foreground">{{ $t("home.total_items") }}: {{ count }}</p>
+      </div>
+      <ChevronRight class="size-5 shrink-0 text-muted-foreground transition-transform group-hover/location-card:translate-x-0.5" />
     </NuxtLink>
   </Card>
 </template>
 
 <script lang="ts" setup>
   import type { EntityOut, EntitySummary } from "~~/lib/api/types/data-contracts";
-  import MdiArrowUp from "~icons/mdi/arrow-down";
-  import MdiMapMarkerOutline from "~icons/mdi/map-marker-outline";
+  import { MapPin, ChevronRight } from "lucide-vue-next";
   import { Card } from "@/components/ui/card";
-  import { Badge } from "@/components/ui/badge";
 
   const props = defineProps({
     location: {
@@ -47,7 +30,7 @@
   });
 
   const hasCount = computed(() => {
-    return !!(props.location as EntitySummary).itemCount;
+    return typeof (props.location as EntitySummary).itemCount === "number";
   });
 
   const count = computed(() => {
