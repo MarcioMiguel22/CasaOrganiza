@@ -25,53 +25,61 @@
           :src="imageUrl"
           :alt="item.name"
         />
-        <div v-if="!item.imageId" class="absolute inset-0 flex items-center justify-center text-muted-foreground" aria-hidden="true">
+        <div
+          v-if="!item.imageId"
+          class="absolute inset-0 flex items-center justify-center text-muted-foreground"
+          aria-hidden="true"
+        >
           <Package class="size-12 opacity-40" />
         </div>
       </div>
       <h2 class="line-clamp-2 px-4 pb-1 pt-3 text-base font-semibold tracking-tight">{{ item.name }}</h2>
     </NuxtLink>
     <div class="flex grow flex-col gap-2 px-4 pb-4">
-      <NuxtLink v-if="item.parent" :to="`/location/${item.parent.id}`" class="flex w-fit max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-primary hover:underline">
+      <NuxtLink
+        v-if="item.parent"
+        :to="`/location/${item.parent.id}`"
+        class="flex w-fit max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-primary hover:underline"
+      >
         <MapPin class="size-3.5 shrink-0" />
         <span class="truncate">{{ locationString }}</span>
       </NuxtLink>
-        <TooltipProvider :delay-duration="0">
-          <div class="flex items-center gap-2">
-            <Tooltip v-if="item.insured">
-              <TooltipTrigger>
-                <MdiShieldCheck class="size-5 text-primary" />
-              </TooltipTrigger>
-              <TooltipContent>
-                {{ $t("global.insured") }}
-              </TooltipContent>
-            </Tooltip>
-            <Tooltip v-if="item.archived">
-              <TooltipTrigger>
-                <MdiArchive class="size-5 text-destructive" />
-              </TooltipTrigger>
-              <TooltipContent>
-                {{ $t("global.archived") }}
-              </TooltipContent>
-            </Tooltip>
-            <div class="grow" />
-            <Tooltip>
-              <TooltipTrigger>
-                <Badge>
-                  {{ item.quantity }}
-                </Badge>
-              </TooltipTrigger>
-              <TooltipContent>
-                {{ $t("global.quantity") }}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-        </TooltipProvider>
-        <Markdown class="mb-2 line-clamp-3 text-ellipsis" :source="item.description" />
-        <div class="-mr-1 mt-auto flex flex-wrap justify-end gap-2">
-          <TagChip v-for="tag in itemTags" :key="tag.id" :tag="tag" size="sm" :ancestors="tag.ancestors" />
+      <TooltipProvider :delay-duration="0">
+        <div class="flex items-center gap-2">
+          <Tooltip v-if="item.insured">
+            <TooltipTrigger>
+              <MdiShieldCheck class="size-5 text-primary" />
+            </TooltipTrigger>
+            <TooltipContent>
+              {{ $t("global.insured") }}
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip v-if="item.archived">
+            <TooltipTrigger>
+              <MdiArchive class="size-5 text-destructive" />
+            </TooltipTrigger>
+            <TooltipContent>
+              {{ $t("global.archived") }}
+            </TooltipContent>
+          </Tooltip>
+          <div class="grow" />
+          <Tooltip>
+            <TooltipTrigger>
+              <Badge>
+                {{ item.quantity }}
+              </Badge>
+            </TooltipTrigger>
+            <TooltipContent>
+              {{ $t("global.quantity") }}
+            </TooltipContent>
+          </Tooltip>
         </div>
+      </TooltipProvider>
+      <Markdown class="mb-2 line-clamp-3 text-ellipsis" :source="item.description" />
+      <div class="-mr-1 mt-auto flex flex-wrap justify-end gap-2">
+        <TagChip v-for="tag in itemTags" :key="tag.id" :tag="tag" size="sm" :ancestors="tag.ancestors" />
       </div>
+    </div>
   </Card>
 </template>
 
