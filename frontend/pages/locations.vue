@@ -12,6 +12,11 @@
   import BaseSectionHeader from "@/components/Base/SectionHeader.vue";
   import LocationTreeRoot from "~/components/Location/Tree/Root.vue";
   import BaseCard from "@/components/Base/Card.vue";
+  import LocationCard from "~/components/Location/Card.vue";
+  import { useLocationStore } from "~~/stores/locations";
+  import { useDialog } from "~/components/ui/dialog-provider";
+  import { DialogID } from "~/components/ui/dialog-provider/utils";
+  import { Plus } from "lucide-vue-next";
 
   const { t } = useI18n();
 
@@ -26,6 +31,9 @@
   });
 
   const api = useUserApi();
+  const locationStore = useLocationStore();
+  const locations = computed(() => locationStore.parentLocations);
+  const { openDialog } = useDialog();
 
   const { data: tree } = useAsyncData(async () => {
     const { data, error } = await api.items.getTree({
@@ -111,9 +119,18 @@
 </script>
 
 <template>
-  <BaseContainer>
-    <div class="mb-2 flex justify-between">
-      <BaseSectionHeader> {{ $t("menu.locations") }} </BaseSectionHeader>
+  <BaseContainer class="flex flex-col gap-5">
+    <header class="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4 sm:p-6">
+      <h1 class="text-2xl font-bold tracking-tight">{{ $t("menu.locations") }}</h1>
+      <Button class="gap-2" @click="openDialog(DialogID.CreateEntity, { params: { baseType: 'location' } })">
+        <Plus class="size-4" />{{ $t("menu.create_location") }}
+      </Button>
+    </header>
+    <div v-if="locations.length" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <LocationCard v-for="location in locations" :key="location.id" :location="location" />
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <BaseSectionHeader> {{ $t("home.storage_locations") }} </BaseSectionHeader>
       <div>
         <TooltipProvider :delay-duration="0">
           <ButtonGroup>
